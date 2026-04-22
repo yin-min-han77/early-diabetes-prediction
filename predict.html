@@ -1,0 +1,173 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="predict-wrapper">
+    <div class="predict-card">
+        <h2>Diabetes Risk Prediction</h2>
+        <p class="subtitle">Fill in the details below to check your diabetes risk.</p>
+
+        <form action="/predict" method="POST" class="prediction-form">
+
+            <div class="input-grid">
+
+                <!-- Age -->
+                <div class="input-group">
+                    <label>Age</label>
+                    <input type="number" name="age" placeholder="e.g. 45" required>
+                </div>
+
+                <!-- Gender -->
+                <div class="input-group">
+                    <label>Gender</label>
+                    <select name="gender">
+                        <option value="1">Male</option>
+                        <option value="0">Female</option>
+                    </select>
+                </div>
+
+                <!-- Polyuria -->
+                <div class="input-group">
+                    <label>Polyuria (Excessive Urination)</label>
+                    <select name="polyuria">
+                        <option value="1">Yes</option>
+                        <option value="0">No</option>
+                    </select>
+                </div>
+
+                <!-- Polydipsia -->
+                <div class="input-group">
+                    <label>Polydipsia (Excessive Thirst)</label>
+                    <select name="polydipsia">
+                        <option value="1">Yes</option>
+                        <option value="0">No</option>
+                    </select>
+                </div>
+
+                <!-- Sudden Weight Loss -->
+                <div class="input-group">
+                    <label>Sudden Weight Loss</label>
+                    <select name="sudden_weight_loss">
+                        <option value="1">Yes</option>
+                        <option value="0">No</option>
+                    </select>
+                </div>
+
+                <!-- Weakness -->
+                <div class="input-group">
+                    <label>Weakness</label>
+                    <select name="weakness">
+                        <option value="1">Yes</option>
+                        <option value="0">No</option>
+                    </select>
+                </div>
+
+                <!-- Polyphagia -->
+                <div class="input-group">
+                    <label>Polyphagia (Excessive Hunger)</label>
+                    <select name="polyphagia">
+                        <option value="1">Yes</option>
+                        <option value="0">No</option>
+                    </select>
+                </div>
+
+                <!-- Genital Thrush -->
+                <div class="input-group">
+                    <label>Genital Thrush</label>
+                    <select name="genital_thrush">
+                        <option value="1">Yes</option>
+                        <option value="0">No</option>
+                    </select>
+                </div>
+
+                <!-- Visual Blurring -->
+                <div class="input-group">
+                    <label>Visual Blurring</label>
+                    <select name="visual_blurring">
+                        <option value="1">Yes</option>
+                        <option value="0">No</option>
+                    </select>
+                </div>
+
+                <!-- Itching -->
+                <div class="input-group">
+                    <label>Itching</label>
+                    <select name="itching">
+                        <option value="1">Yes</option>
+                        <option value="0">No</option>
+                    </select>
+                </div>
+
+                <!-- Irritability -->
+                <div class="input-group">
+                    <label>Irritability</label>
+                    <select name="irritability">
+                        <option value="1">Yes</option>
+                        <option value="0">No</option>
+                    </select>
+                </div>
+
+                <!-- Delayed Healing -->
+                <div class="input-group">
+                    <label>Delayed Healing</label>
+                    <select name="delayed_healing">
+                        <option value="1">Yes</option>
+                        <option value="0">No</option>
+                    </select>
+                </div>
+
+                <!-- Partial Paresis -->
+                <div class="input-group">
+                    <label>Partial Paresis (Muscle Weakness)</label>
+                    <select name="partial_paresis">
+                        <option value="1">Yes</option>
+                        <option value="0">No</option>
+                    </select>
+                </div>
+
+                <!-- Muscle Stiffness -->
+                <div class="input-group">
+                    <label>Muscle Stiffness</label>
+                    <select name="muscle_stiffness">
+                        <option value="1">Yes</option>
+                        <option value="0">No</option>
+                    </select>
+                </div>
+
+                <!-- Alopecia -->
+                <div class="input-group">
+                    <label>Alopecia (Hair Loss)</label>
+                    <select name="alopecia">
+                        <option value="1">Yes</option>
+                        <option value="0">No</option>
+                    </select>
+                </div>
+
+                <!-- Obesity -->
+                <div class="input-group">
+                    <label>Obesity</label>
+                    <select name="obesity">
+                        <option value="1">Yes</option>
+                        <option value="0">No</option>
+                    </select>
+                </div>
+
+            </div>
+
+            <button type="submit" class="btn-predict">Predict Now</button>
+        </form>
+
+        {% if prediction %}
+        <div class="result-box {{ 'result-diabetic' if prediction == 'Diabetic' else 'result-healthy' }}">
+            {% if prediction == "Diabetic" %}
+                <h3>Result: <span>{{ prediction }}</span></h3>
+                <p>You may be at risk of early stage diabetes. Please consult a doctor immediately.</p>
+            {% else %}
+                <h3>Result: <span>{{ prediction }}</span></h3>
+                <p>You are not at risk of diabetes. Keep maintaining a healthy lifestyle!</p>
+            {% endif %}
+        </div>
+        {% endif %}
+
+    </div>
+</div>
+{% endblock %}

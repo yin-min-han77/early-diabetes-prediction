@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Diabetes Prediction</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+    <!-- Banner (top) -->
+    {% include 'banner.html' %}
+
+    <!-- Slider (below banner) -->
+    {% include 'slider.html' %}
+
+    <!-- Main Layout: Sidebar (left) + Content (right) -->
+    <div class="layout">
+
+        {% include 'sidebar.html' %}
+
+        <div class="main-content">
+            {% block content %}
+            {% endblock %}
+        </div>
+
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p>2026 Early Stage Diabetes Risk Prediction — Parami University</p>
+    </footer>
+
+</body>
+</html>

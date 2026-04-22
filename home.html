@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="welcome">
+    <h2>Welcome to Diabetes Risk Prediction</h2>
+    <p>This app uses Machine Learning to predict early stage diabetes risk based on your symptoms.</p>
+
+    <div class="info-cards">
+        <div class="card">
+            <h3>ML Powered</h3>
+            <p>Built with Random Forest — 98% accuracy on early stage diabetes detection.</p>
+        </div>
+        <div class="card">
+            <h3>Fast & Easy</h3>
+            <p>Just answer a few simple questions and get your result instantly.</p>
+        </div>
+        <div class="card">
+            <h3>16 Features</h3>
+            <p>Analyzes age, gender, and 14 key symptoms to assess diabetes risk.</p>
+        </div>
+    </div>
+
+    <a href="{{ url_for('predict') }}" class="btn-start">Start Prediction</a>
+</div>
+{% endblock %}
